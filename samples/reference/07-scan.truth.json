@@ -1,0 +1,25 @@
+{
+ "supplier": "Harbor Office Supply",
+ "invoice_number": "HO-20533",
+ "invoice_date": "2026-11-02",
+ "due_date": "2026-12-02",
+ "po_number": "PO-7802",
+ "currency": "USD",
+ "subtotal": "842.10",
+ "tax": "67.37",
+ "total": "909.47",
+ "line_items": [
+  {
+   "description": "Filing cabinet",
+   "quantity": "3",
+   "unit_price": "164.00",
+   "amount": "492.00"
+  },
+  {
+   "description": "Desk lamp",
+   "quantity": "9",
+   "unit_price": "38.90",
+   "amount": "350.10"
+  }
+ ]
+}

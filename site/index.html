@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to JSON, with a person on the doubtful fields</title>
+<meta name="description" content="Each invoice is read twice, from its text layer and from the page image. Fields that disagree or do not add up go to a review list.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='10' height='7' fill='none' stroke='%230b57c2' stroke-width='2'/%3E%3Crect x='5' y='6' width='10' height='7' fill='none' stroke='%23c2185b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Every field is read twice. Doubtful ones wait for you.</h1>
+  <p>One reading uses the PDF’s <b class="ink-text">text layer</b>, the other only looks at the <b class="ink-image">page image</b>. A field is approved when both agree and the sums hold.</p>
+  <p class="note"><strong>Demo, fictional data.</strong> Recorded output from a real run on these files. Your corrections, the checks and the JSON run live in this page.</p>
+</header>
+<main id="app">
+  <nav aria-label="Invoices"><h2>Invoices</h2><ul id="docs"></ul></nav>
+  <section class="paper" aria-label="PDF page"><div id="pages"></div></section>
+  <section class="panel" aria-labelledby="doc-title">
+    <div class="panel-head"><h2 id="doc-title">Loading…</h2><p id="summary" role="status"></p></div>
+    <div id="fields"></div>
+    <details class="json"><summary>JSON</summary><pre id="json" tabindex="0" aria-label="Current JSON"></pre></details>
+    <div class="bar"><button type="button" id="next">Next open field</button><button type="button" id="download" class="main">Download JSON</button></div>
+  </section>
+</main>
+<section class="results" aria-labelledby="results-title">
+  <h2 id="results-title">Measured on our own samples</h2>
+  <div id="results"></div>
+</section>
+<footer><a href="https://github.com/KemalG-u/pdf-to-json-review">Source code, samples and tests on GitHub</a><span>MIT license. Text layer: pdfplumber. Page image: Tesseract OCR. No AI service is called.</span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

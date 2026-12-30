@@ -1,0 +1,25 @@
+{
+ "supplier": "Ridge Lane Studio",
+ "invoice_number": "RL-077",
+ "invoice_date": "2026-10-30",
+ "due_date": null,
+ "po_number": null,
+ "currency": "USD",
+ "subtotal": "1270.00",
+ "tax": "0.00",
+ "total": "1270.00",
+ "line_items": [
+  {
+   "description": "Logo refresh",
+   "quantity": "1",
+   "unit_price": "850.00",
+   "amount": "850.00"
+  },
+  {
+   "description": "Style guide",
+   "quantity": "1",
+   "unit_price": "420.00",
+   "amount": "420.00"
+  }
+ ]
+}

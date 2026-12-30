@@ -1,0 +1,31 @@
+{
+ "supplier": "Marlow & Finch Surveyors",
+ "invoice_number": "MF-1182",
+ "invoice_date": "2026-08-03",
+ "due_date": "2026-09-02",
+ "po_number": "7745-A",
+ "currency": "USD",
+ "subtotal": "2177.50",
+ "tax": "130.65",
+ "total": "2308.15",
+ "line_items": [
+  {
+   "description": "Site survey",
+   "quantity": "6.5",
+   "unit_price": "95.00",
+   "amount": "617.50"
+  },
+  {
+   "description": "Electrical drawings",
+   "quantity": "12",
+   "unit_price": "110.00",
+   "amount": "1320.00"
+  },
+  {
+   "description": "Permit filing",
+   "quantity": "1",
+   "unit_price": "240.00",
+   "amount": "240.00"
+  }
+ ]
+}

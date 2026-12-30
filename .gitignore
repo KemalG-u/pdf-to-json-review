@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.tmp/
+dist/
+*.log
+tests/.gate/
+tests/tmp*/
+tests/_recorded/
+site/data/
+node_modules/

@@ -1,0 +1,145 @@
+{
+ "supplier": "Tern Hardware Co.",
+ "invoice_number": "TH-55810",
+ "invoice_date": "2026-07-14",
+ "due_date": "2026-08-13",
+ "po_number": "PO-8102",
+ "currency": "USD",
+ "subtotal": "3228.50",
+ "tax": "258.28",
+ "total": "3486.78",
+ "line_items": [
+  {
+   "description": "Bracket type A10",
+   "quantity": "3",
+   "unit_price": "4.00",
+   "amount": "12.00"
+  },
+  {
+   "description": "Bracket type B11",
+   "quantity": "10",
+   "unit_price": "5.35",
+   "amount": "53.50"
+  },
+  {
+   "description": "Bracket type C12",
+   "quantity": "6",
+   "unit_price": "6.70",
+   "amount": "40.20"
+  },
+  {
+   "description": "Bracket type D13",
+   "quantity": "13",
+   "unit_price": "8.05",
+   "amount": "104.65"
+  },
+  {
+   "description": "Bracket type E14",
+   "quantity": "9",
+   "unit_price": "9.40",
+   "amount": "84.60"
+  },
+  {
+   "description": "Bracket type F15",
+   "quantity": "5",
+   "unit_price": "10.75",
+   "amount": "53.75"
+  },
+  {
+   "description": "Bracket type G16",
+   "quantity": "12",
+   "unit_price": "12.10",
+   "amount": "145.20"
+  },
+  {
+   "description": "Bracket type H17",
+   "quantity": "8",
+   "unit_price": "13.45",
+   "amount": "107.60"
+  },
+  {
+   "description": "Bracket type I18",
+   "quantity": "4",
+   "unit_price": "14.80",
+   "amount": "59.20"
+  },
+  {
+   "description": "Bracket type J19",
+   "quantity": "11",
+   "unit_price": "16.15",
+   "amount": "177.65"
+  },
+  {
+   "description": "Bracket type K20",
+   "quantity": "7",
+   "unit_price": "17.50",
+   "amount": "122.50"
+  },
+  {
+   "description": "Bracket type L21",
+   "quantity": "3",
+   "unit_price": "18.85",
+   "amount": "56.55"
+  },
+  {
+   "description": "Bracket type M22",
+   "quantity": "10",
+   "unit_price": "20.20",
+   "amount": "202.00"
+  },
+  {
+   "description": "Bracket type N23",
+   "quantity": "6",
+   "unit_price": "21.55",
+   "amount": "129.30"
+  },
+  {
+   "description": "Bracket type O24",
+   "quantity": "13",
+   "unit_price": "22.90",
+   "amount": "297.70"
+  },
+  {
+   "description": "Bracket type P25",
+   "quantity": "9",
+   "unit_price": "24.25",
+   "amount": "218.25"
+  },
+  {
+   "description": "Bracket type Q26",
+   "quantity": "5",
+   "unit_price": "25.60",
+   "amount": "128.00"
+  },
+  {
+   "description": "Bracket type R27",
+   "quantity": "12",
+   "unit_price": "26.95",
+   "amount": "323.40"
+  },
+  {
+   "description": "Bracket type S28",
+   "quantity": "8",
+   "unit_price": "28.30",
+   "amount": "226.40"
+  },
+  {
+   "description": "Bracket type T29",
+   "quantity": "4",
+   "unit_price": "29.65",
+   "amount": "118.60"
+  },
+  {
+   "description": "Bracket type U30",
+   "quantity": "11",
+   "unit_price": "31.00",
+   "amount": "341.00"
+  },
+  {
+   "description": "Bracket type V31",
+   "quantity": "7",
+   "unit_price": "32.35",
+   "amount": "226.45"
+  }
+ ]
+}

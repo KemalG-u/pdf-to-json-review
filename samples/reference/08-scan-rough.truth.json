@@ -1,0 +1,25 @@
+{
+ "supplier": "Linden Print House",
+ "invoice_number": "LP/3391",
+ "invoice_date": "2026-11-09",
+ "due_date": "2026-12-09",
+ "po_number": "NF-601",
+ "currency": "GBP",
+ "subtotal": "344.75",
+ "tax": "68.95",
+ "total": "413.70",
+ "line_items": [
+  {
+   "description": "Poster, A2",
+   "quantity": "75",
+   "unit_price": "3.85",
+   "amount": "288.75"
+  },
+  {
+   "description": "Folding service",
+   "quantity": "2",
+   "unit_price": "28.00",
+   "amount": "56.00"
+  }
+ ]
+}

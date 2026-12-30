@@ -1,0 +1,37 @@
+{
+ "supplier": "Bluebird Coffee Roasters",
+ "invoice_number": "INV-90233",
+ "invoice_date": "2026-10-21",
+ "due_date": "2026-11-20",
+ "po_number": null,
+ "currency": "USD",
+ "subtotal": "917.10",
+ "tax": "66.49",
+ "total": "983.59",
+ "line_items": [
+  {
+   "description": "Espresso beans, 1 kg",
+   "quantity": "24",
+   "unit_price": "17.90",
+   "amount": "429.60"
+  },
+  {
+   "description": "Oat milk, case",
+   "quantity": "10",
+   "unit_price": "21.60",
+   "amount": "216.00"
+  },
+  {
+   "description": "Paper cups, 500",
+   "quantity": "6",
+   "unit_price": "38.25",
+   "amount": "229.50"
+  },
+  {
+   "description": "Syrup, vanilla",
+   "quantity": "5",
+   "unit_price": "8.40",
+   "amount": "42.00"
+  }
+ ]
+}

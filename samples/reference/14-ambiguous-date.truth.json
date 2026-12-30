@@ -1,0 +1,25 @@
+{
+ "supplier": "Tern Hardware Co.",
+ "invoice_number": "TH-56002",
+ "invoice_date": "2026-04-03",
+ "due_date": "2026-05-03",
+ "po_number": "PO-8170",
+ "currency": "USD",
+ "subtotal": "219.00",
+ "tax": "17.52",
+ "total": "236.52",
+ "line_items": [
+  {
+   "description": "Padlock",
+   "quantity": "15",
+   "unit_price": "11.20",
+   "amount": "168.00"
+  },
+  {
+   "description": "Chain, per metre",
+   "quantity": "7.5",
+   "unit_price": "6.80",
+   "amount": "51.00"
+  }
+ ]
+}

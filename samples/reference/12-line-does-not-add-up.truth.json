@@ -1,0 +1,31 @@
+{
+ "supplier": "Linden Print House",
+ "invoice_number": "LP/3402",
+ "invoice_date": "2026-11-20",
+ "due_date": "2026-12-20",
+ "po_number": "NF-618",
+ "currency": "GBP",
+ "subtotal": "921.00",
+ "tax": "184.20",
+ "total": "1105.20",
+ "line_items": [
+  {
+   "description": "Brochure, 16 pages",
+   "quantity": "500",
+   "unit_price": "1.24",
+   "amount": "620.00"
+  },
+  {
+   "description": "Business cards, box",
+   "quantity": "8",
+   "unit_price": "32.00",
+   "amount": "265.00"
+  },
+  {
+   "description": "Delivery",
+   "quantity": "1",
+   "unit_price": "45.00",
+   "amount": "45.00"
+  }
+ ]
+}

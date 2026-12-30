@@ -1,0 +1,31 @@
+{
+ "supplier": "Tern Hardware Co.",
+ "invoice_number": "TH-55907",
+ "invoice_date": "2026-09-07",
+ "due_date": "2026-10-07",
+ "po_number": "PO-8155",
+ "currency": "USD",
+ "subtotal": "551.40",
+ "tax": "44.11",
+ "total": "595.51",
+ "line_items": [
+  {
+   "description": "Hinge, brass",
+   "quantity": "40",
+   "unit_price": "3.15",
+   "amount": "126.00"
+  },
+  {
+   "description": "Door closer",
+   "quantity": "6",
+   "unit_price": "58.00",
+   "amount": "348.00"
+  },
+  {
+   "description": "Screws, box",
+   "quantity": "12",
+   "unit_price": "6.45",
+   "amount": "77.40"
+  }
+ ]
+}

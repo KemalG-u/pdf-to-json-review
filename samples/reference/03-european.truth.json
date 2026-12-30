@@ -1,0 +1,31 @@
+{
+ "supplier": "Kranich Technik GmbH",
+ "invoice_number": "RE-2026-0194",
+ "invoice_date": "2026-11-12",
+ "due_date": "2026-12-12",
+ "po_number": "B-88120",
+ "currency": "EUR",
+ "subtotal": "2684.70",
+ "tax": "510.09",
+ "total": "3194.79",
+ "line_items": [
+  {
+   "description": "Montageplatte",
+   "quantity": "14",
+   "unit_price": "86.50",
+   "amount": "1211.00"
+  },
+  {
+   "description": "Schaltschrank",
+   "quantity": "1",
+   "unit_price": "1249.00",
+   "amount": "1249.00"
+  },
+  {
+   "description": "Kabel, 50 m",
+   "quantity": "3",
+   "unit_price": "74.90",
+   "amount": "224.70"
+  }
+ ]
+}
