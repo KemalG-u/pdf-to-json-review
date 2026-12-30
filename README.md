@@ -2,9 +2,13 @@
 
 A reader that is right most of the time still leaves you guessing which fields are wrong. Here a normal PDF is read twice by separate methods, and anything that disagrees or does not add up goes to a review list instead of into your data.
 
-**[Open the review page](https://kemalg-u.github.io/pdf-to-json-review/)** (no sign-up)
+![Two skeleton clerks argue over the first digit of an invoice total](docs/opening.png)
+
+**[Try it in your browser](https://kemalg-u.github.io/pdf-to-json-review/)** (no sign-up)
 
 ![The review page: invoice on the left, fields on the right, one disagreement marked](docs/screenshot.png)
+
+The page starts with the problem: two clerks, one digit, and you decide. A four-step tour then shows how the tool finds the same mistake, and six difficult invoices show what it does when it should not be sure.
 
 Portfolio demo with fictional invoices. The page shows recorded output from a real run. Correcting fields, checking sums and downloading JSON work live in the browser.
 
@@ -16,7 +20,7 @@ Portfolio demo with fictional invoices. The page shows recorded output from a re
 - **Corrections count at once.** Fix an amount and the sums, the open fields and the JSON update.
 - **Honest output.** The JSON lists open fields, fields a person confirmed and sums that still fail. If a person keeps a total that does not add up, the status says `reviewed_with_failed_checks`.
 
-Try "Old total in text layer": the page shows 416.88 while the text inside the file still says 316.88. A text-only reader would return the wrong total.
+In "Is it a 3 or a 4?" the page shows 416.88 while the text inside the file still says 316.88. A text-only reader would return the wrong total.
 
 ## Measured result
 
@@ -59,4 +63,4 @@ Your document types and fields, a second reading for scans (another OCR engine o
 
 ## License
 
-MIT. Uses pdfplumber (MIT), pypdfium2 (BSD-3-Clause or Apache-2.0), Tesseract (Apache-2.0), ReportLab (BSD) for the samples, and [Public Sans](https://github.com/uswds/public-sans) (SIL OFL 1.1).
+MIT. Uses pdfplumber (MIT), pypdfium2 (BSD-3-Clause or Apache-2.0), Tesseract (Apache-2.0), ReportLab (BSD) for the samples, and [Instrument Sans](https://github.com/Instrument/instrument-sans) and [Instrument Serif](https://github.com/Instrument/instrument-serif) (SIL OFL 1.1). The desk scene is an AI-generated illustration.

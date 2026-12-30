@@ -28,14 +28,21 @@ const openCount = (entry) => {
   const results = checks(entry.doc);
   return paths(entry.doc).filter((p) => status(entry.doc, p, results).status === 'review').length;
 };
-const named = (id) => id.replace(/^\w+?-/, '').replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase());
+const NAMES = {
+  '01-ruled-table': 'Two possible dates', '02-plain-serif': 'The boring one', '03-european': 'European date', '04-letter': 'Written as a letter',
+  '05-total-on-top': 'Which dollar?', '06-two-pages': 'Two pages', '07-scan': 'Clean scan', '08-scan-rough': 'Hasty scan', '09-text-and-image': 'Half text, half picture',
+  '10-missing-fields': 'No due date', '11-total-does-not-add-up': 'Wrong total', '12-line-does-not-add-up': 'Wrong line', '13-old-total-in-text-layer': 'Is it a 3 or a 4?',
+  '14-ambiguous-date': 'March or April?', 'h1-sidebar': 'Unknown layout', 'h2-receipt': 'Till receipt', 'h3-known-layout': 'Known layout', 'h4-european-scan': 'European scan',
+  'h5-sidebar-wrong-tax': 'Unknown, wrong tax', 'h6-letter': 'Another letter',
+};
+const listeners = [];
 const title = (entry) => entry.record.fields.supplier.value || entry.id;
 
 function drawList() {
   const focused = $('docs').contains(document.activeElement);
   $('docs').replaceChildren(...list.flatMap((id, i) => {
     const entry = cache.get(id);
-    const heading = i && entry.set !== cache.get(list[i - 1]).set ? [el('li', { className: 'heading' }, 'New to the reader')] : [];
+    const heading = i && entry.set !== cache.get(list[i - 1]).set ? [el('li', { className: 'heading' }, 'Never seen before')] : [];
     const n = openCount(entry);
     return [...heading, el('li', {}, el('button', { type: 'button', 'aria-current': String(entry === current), onclick: () => select(id) },
       el('span', {}, entry.label), el('span', { className: 'open-count' + (n ? '' : ' none'), 'aria-label': n ? `${n} fields to review` : 'nothing to review' }, n ? String(n) : '✓')))];
@@ -73,6 +80,8 @@ function mark(scroll = true) {
 }
 const activate = (path) => { if (active !== path) { active = path; mark(); } };
 
+const sayDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 function fieldRow(path) {
   const key = path.split('.').pop();
   const id = 'f-' + path.replaceAll('.', '-');
@@ -88,11 +97,11 @@ function fieldRow(path) {
   const choices = el('div', { className: 'choices' });
   const { text, image } = field.readings || {};
   const differ = text?.value !== image?.value;
-  for (const [kind, reading, name] of [['text', text, 'Text layer'], ['image', image, 'Page image']]) {
+  for (const [kind, reading, name] of [['text', text, 'Text in the file'], ['image', image, 'Picture of the page']]) {
     if (differ && reading?.value) choices.append(el('button', { type: 'button', className: `pick ${kind}`, 'data-value': reading.value, onclick: () => change(reading.value) }, `${name}: ${reading.value}`));
   }
   for (const value of field.candidates || []) {
-    choices.append(el('button', { type: 'button', className: 'pick', 'data-value': value, onclick: () => change(value) }, value));
+    choices.append(el('button', { type: 'button', className: 'pick', 'data-value': value, onclick: () => change(value) }, key.endsWith('_date') ? sayDate(value) : value));
   }
   const confirm = el('button', { type: 'button', className: 'pick keep', onclick: () => change(input.value) }, 'Keep');
   choices.append(confirm);
@@ -140,6 +149,8 @@ function refresh() {
     ...(good ? [el('li', {}, `${good} of ${results.length} sums hold.`)] : []));
   $('json').textContent = JSON.stringify(toJson(doc, current.id), null, 2);
   drawList();
+  const now = state();
+  listeners.forEach((tell) => tell(now));
 }
 
 function select(id) {
@@ -161,6 +172,40 @@ function select(id) {
   mark(false);
 }
 
+/* What the guided tour (story.js) may do with the tool. */
+export const state = () => ({
+  id: current.id, data: toJson(current.doc, current.id),
+  person: paths(current.doc).filter((p) => at(current.doc, p).confirmed),
+});
+export const onChange = (tell) => listeners.push(tell);
+export function reset(id) {
+  const entry = cache.get(id);
+  entry.doc = open(entry.record);
+  select(id);
+}
+export function focusField(path) {
+  active = path;
+  mark();
+  toField(`.field[data-path="${path}"]`);
+}
+/** On a narrow screen the fields sit below the paper, so the page has to move. Returns false when it did not. */
+export function toField(selector) {
+  const row = document.querySelector(selector);
+  if (!row || !matchMedia('(max-width: 1080px)').matches) return false;
+  row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  return true;
+}
+export const openFields = (id) => openCount({ doc: open(cache.get(id).record) });
+export const fieldCount = (id) => paths(cache.get(id).doc).length;
+export function trace(id, key) {
+  const doc = open(cache.get(id).record);
+  const results = checks(doc);
+  const path = `fields.${key}`;
+  return { field: cache.get(id).record.fields[key], start: status(doc, path, results).status, sums: results.filter((c) => c.ok === false && c.paths.includes(path)).map((c) => c.message).join(' ') };
+}
+export let ready = false;
+export let results = [];
+
 $('next').addEventListener('click', () => {
   const rows = [...document.querySelectorAll('.field')];
   const from = rows.findIndex((r) => r.dataset.path === active);
@@ -178,7 +223,7 @@ $('download').addEventListener('click', () => {
 });
 
 function drawResults(sets) {
-  const head = ['Sample set', 'Fields', 'Approved, correct', 'Approved, wrong', 'Sent to review', 'Text layer alone', 'Page image alone'];
+  const head = ['Sample set', 'Fields', 'Approved, correct', 'Approved, wrong', 'Sent to review', 'File text alone', 'Page picture alone'];
   const row = (s) => [s.name, s.fields, s.correct_approved, s.wrong_approved, s.review, s.text_alone, s.image_alone];
   $('results').replaceChildren(
     el('p', {}, 'The number that matters is “approved, wrong”: a mistake nobody would look at. The second set was never shown to the reader or used to tune it. These figures hold for these samples only. A later review with new files still found three wrong approvals, now fixed and tested, so measure on your own files first.'),
@@ -192,12 +237,14 @@ try {
   const records = await Promise.all(index.documents.map((d) => getJson(`data/${d.id}.json`)));
   records.forEach((record, i) => {
     if (record.error) return;
-    cache.set(record.id, { id: record.id, label: named(record.id), set: index.documents[i].set, record, doc: open(record) });
+    cache.set(record.id, { id: record.id, label: NAMES[record.id] || record.id, set: index.documents[i].set, record, doc: open(record) });
     list.push(record.id);
   });
   const start = '13-old-total-in-text-layer';
   select(cache.has(start) ? start : list[0]);
-  drawResults(await getJson('data/results.json'));
+  results = await getJson('data/results.json');
+  drawResults(results);
+  ready = true;
 } catch {
   $('doc-title').textContent = 'The recorded results did not load';
   $('summary').textContent = 'Reload the page to try again.';
