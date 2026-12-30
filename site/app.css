@@ -14,7 +14,7 @@ header p { max-width: 68ch; }
 .ink-text, .ink-image { font-weight: 600; text-decoration: underline 3px; text-underline-offset: 3px; }
 .ink-text { text-decoration-color: var(--text); } .ink-image { text-decoration-color: var(--image); }
 
-main { display: grid; grid-template-columns: 218px minmax(0, 1fr) minmax(400px, 460px); height: max(620px, calc(100vh - 128px)); border-block: 1px solid var(--line); }
+main { display: grid; grid-template-columns: 218px minmax(0, 1fr) minmax(400px, 460px); height: max(620px, calc(100vh - 152px)); border-block: 1px solid var(--line); }
 nav { overflow: auto; padding: 14px 8px; border-right: 1px solid var(--line); }
 nav h2 { font-size: .8125rem; font-weight: 600; color: var(--soft); padding: 0 8px 6px; }
 nav ul { list-style: none; margin: 0; padding: 0; }

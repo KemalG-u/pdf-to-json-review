@@ -22,6 +22,8 @@ const getJson = async (url) => {
   return response.json();
 };
 
+/** Top of the row before this one, so no row is cut in half under the heading. */
+const above = (row) => (row.previousElementSibling || row).offsetTop;
 const openCount = (entry) => {
   const results = checks(entry.doc);
   return paths(entry.doc).filter((p) => status(entry.doc, p, results).status === 'review').length;
@@ -152,7 +154,10 @@ function select(id) {
   const first = differs || document.querySelector('.field.review');
   active = first?.dataset.path || 'fields.supplier';
   const box = $('fields');
-  box.scrollTop = differs ? differs.offsetTop - box.offsetTop - 90 : 0;
+  // Start at the first open field if the disagreement still fits on screen, so no open field hides above it.
+  const lead = document.querySelector('.field.review');
+  const fits = differs && differs.offsetTop + differs.offsetHeight - lead.offsetTop <= box.clientHeight;
+  box.scrollTop = differs ? (fits ? lead.offsetTop : above(differs)) - box.offsetTop : 0;
   mark(false);
 }
 
@@ -162,13 +167,13 @@ $('next').addEventListener('click', () => {
   const next = [...rows.slice(from + 1), ...rows.slice(0, from + 1)].find((r) => r.classList.contains('review'));
   if (!next) return;
   const box = $('fields');
-  if (box.scrollHeight > box.clientHeight) box.scrollTop = next.offsetTop - box.offsetTop - 90; // Leave the window where it is.
+  if (box.scrollHeight > box.clientHeight) box.scrollTop = above(next) - box.offsetTop; // Leave the window where it is.
   else next.scrollIntoView({ block: 'center' });
   next.querySelector('input').focus({ preventScroll: true });
 });
 $('download').addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(toJson(current.doc, current.id), null, 2) + '\n'], { type: 'application/json' }));
-  el('a', { href: url, download: `${current.id}.json` }).click();
+  el('a', { href: url, download: `${(current.doc.fields.invoice_number.value || current.id).replace(/[^\w.-]+/g, '-')}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
