@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from .values import CODES, SYMBOLS, date_order, numeric, parse_date
+from .values import CODES, SYMBOLS, currency_key, date_order, numeric, parse_date
 
 
 def executable():
@@ -33,15 +33,19 @@ def _angle(gray):
     small = gray.resize((760, round(760 * gray.height / gray.width)), Image.Resampling.BOX)
     ink = small.point(lambda p: 255 if p < 165 else 0)
 
-    def score(a):
+    def score(a, bands=1):
         rotated = ink.rotate(a, resample=Image.Resampling.NEAREST)
-        profile = rotated.resize((1, ink.height), Image.Resampling.BOX).tobytes()
+        profile = rotated.resize((bands, ink.height), Image.Resampling.BOX).tobytes()
         return sum(p * p for p in profile if p < 230)
 
     base = score(0)
     best = max(range(-8, 9), key=lambda i: score(i / 2)) / 2
     fine = max((best + i / 10 for i in range(-4, 5)), key=score)
-    return fine if score(fine) > base * 1.035 else 0
+    if score(fine) <= base * 1.035:
+        return 0
+    # Unrelated entries in opposite columns can line up at a false angle.
+    # Require the alignment gain to survive scoring the two halves separately.
+    return fine if score(fine, 2) > score(0, 2) else 0
 
 
 def _erase_rules(gray):
@@ -142,6 +146,10 @@ SUMMARY = {
 MULTIPLY = re.compile(rf"(?:(.+?)[: ]+)?({MONEY})\s*[x×*]\s*({MONEY})(?:\s*=\s*({MONEY}))?", re.I)
 TRIPLE = re.compile(rf"(.+?)\s+({MONEY})\s+({MONEY})\s+({MONEY})$")
 PAIR = re.compile(rf"(.+?)\s+({MONEY})\s+({MONEY})$")
+FOOTER = re.compile(r"^(?:(?:carried|brought) forward|(?:page|seite)\s*\d+|continued (?:on|from) (?:the )?(?:next )?page)\b", re.I)
+TOTAL_LINE = re.compile(
+    r"(?:" + "|".join(SUMMARY.values()) + r")"
+    rf"\s*[:=]?\s*(?:(?:{CODES})|[\s\d.,%()+−£€$-])*", re.I)
 
 
 class Scan:
@@ -187,7 +195,15 @@ class Scan:
                         source, match = near, value.match(_words(near))
                         break
                 if match and not (key.endswith("_number") and re.fullmatch(DATE, match[1])):
-                    self.put(key, self.record(_slice(source, match.span(1)), match[1]))
+                    reading = self.record(_slice(source, match.span(1)), match[1])
+                    if key.endswith("_number"):
+                        tail = re.match(r"\s*(?:[-–—./]\s*)?[\w./-]*\d[\w./-]*", match.string[match.end(1):])
+                        if tail:
+                            run = _slice(source, (match.start(1), match.end(1) + tail.end()))
+                            if all(b.x - a.right <= 2 * max(a.bottom - a.y, b.bottom - b.y)
+                                   for a, b in zip(run, run[1:])):
+                                reading["uncertain"] = True
+                    self.put(key, reading)
                     break
 
     def summary(self, tokens):
@@ -228,8 +244,16 @@ class Scan:
         self.items.append(cells)
         return True
 
+    def continuation(self, tokens, item):
+        # The previous OCR run locates the numeric columns, even on an unruled table.
+        left, top, _, bottom = item["description"]["box"]
+        numbers = min(cell["box"][0] for key, cell in item.items() if key != "description")
+        x, y, right, _ = self.record(tokens)["box"]
+        return x >= left - .015 and right < numbers and y - bottom <= 2 * (bottom - top)
+
     def parse(self, lines):
         table = numbered = False
+        previous = None
         for i, tokens in enumerate(lines):
             if table:
                 tokens = [t for t in tokens if t.text != "|"]
@@ -238,19 +262,28 @@ class Scan:
             line = _words(tokens)
             self.calendar.extend(t.text.strip(".,:") for t in tokens if re.fullmatch(DATE, t.text.strip(".,:")))
             for t in tokens:
-                m = re.search(rf"\b(?:{CODES})\b|[£€$]", t.text)
-                if m:
+                for m in re.finditer(rf"\b(?:{CODES})\b|[£€$]", t.text):
                     code = SYMBOLS.get(m[0], m[0])
-                    self.currencies[code] = self.record([t], m[0], value=code)
+                    self.currencies["$" if m[0] == "$" else code] = self.record([t], m[0], value=code)
             if re.search(r"\b(qty|quantity|units|hours|menge)\b", line, re.I) and re.search(
                     r"\b(amount|total|price|rate|cost|betrag|einzelpreis)\b", line, re.I):
                 table = True
+                previous = None
                 numbered = bool(re.match(r"^(?:#|pos\.?|no\.?|line)\s", line, re.I))
                 continue
-            if re.match(r"^(?:sub[ -]?total|net\b|total\b|tax\b|vat\b|carried forward|zwischensumme)", line, re.I):
+            if table and FOOTER.match(line):
+                table = False
+                previous = None
+                continue
+            if table and TOTAL_LINE.fullmatch(line):
                 table = False
             if self.item(tokens, lines[i-1] if i else [], table, table and numbered):
+                previous = self.items[-1] if table else None
                 continue
+            if table and previous and self.continuation(tokens, previous):
+                previous["description"]["uncertain"] = True
+                continue
+            previous = None
             self.metadata(lines, i)
             self.summary(tokens)
             if self.page == 0:
@@ -268,8 +301,9 @@ class Scan:
                         self.fields["supplier"] = self.record(title)
 
     def result(self):
-        if len(self.currencies) == 1:
-            self.fields["currency"] = next(iter(self.currencies.values()))
+        code = currency_key(self.currencies)
+        if code:
+            self.fields["currency"] = self.currencies[code]
         dates = [v for k, v in self.fields.items() if k.endswith("_date")]
         order = date_order(self.calendar)
         for r in dates:

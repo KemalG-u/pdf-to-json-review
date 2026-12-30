@@ -7,7 +7,7 @@
       "height": 1605
     }
   ],
-  "recorded_at": "2026-12-30T00:23:24.058171+00:00",
+  "recorded_at": "2026-12-30T00:39:26.418151+00:00",
   "tools": {
     "pdfplumber": "0.11.11",
     "pypdfium2": "5.16.1",
@@ -151,8 +151,13 @@
     },
     "currency": {
       "value": "USD",
-      "status": "approved",
-      "reasons": [],
+      "status": "review",
+      "reasons": [
+        {
+          "code": "ambiguous_currency",
+          "message": "The invoice only shows $, which several currencies use."
+        }
+      ],
       "readings": {
         "text": {
           "raw": "$",

@@ -50,7 +50,7 @@ test('a person can confirm a total that is wrong on the invoice, and the JSON sa
   const doc = open(sample({ total: ok('34.00') }));
   for (const k of ['subtotal', 'tax', 'total']) edit(doc, `fields.${k}`, doc.fields[k].value);
   const { review } = toJson(doc, 'a');
-  assert.equal(review.status, 'reviewed');
+  assert.equal(review.status, 'reviewed_with_failed_checks');
   assert.equal(review.failed_checks.length, 1);
   assert.deepEqual(review.confirmed_by_person, ['subtotal', 'tax', 'total']);
 });
@@ -71,6 +71,34 @@ test('a missing optional field needs a person, then exports as null', () => {
   edit(doc, 'fields.due_date', '');
   assert.equal(status(doc, 'fields.due_date').status, 'confirmed');
   assert.equal(toJson(doc, 'a').due_date, null);
+});
+
+test('export never rounds and never contains an invalid value', () => {
+  const record = sample();
+  record.line_items[0] = { description: ok('Screws'), quantity: ok('1000'), unit_price: ok('0.035'), amount: ok('35.00') };
+  const doc = open(record);
+  edit(doc, 'fields.total', 'abc');
+  const json = toJson(doc, 'a');
+  assert.equal(json.line_items[0].unit_price, '0.035');
+  assert.equal(json.total, null);
+  assert.equal(json.review.status, 'needs_review');
+  assert.ok(json.review.open_fields.includes('total'));
+});
+
+test('a stricter reason from the reader is kept until a person decides', () => {
+  const record = sample();
+  Object.assign(record.line_items[0].quantity, { status: 'review', reasons: [{ code: 'line_math', message: 'Page image: a number is missing.' }] });
+  const doc = open(record);
+  assert.equal(status(doc, 'rows.0.quantity').status, 'review');
+  edit(doc, 'rows.0.quantity', '2');
+  assert.equal(status(doc, 'rows.0.quantity').status, 'confirmed');
+});
+
+test('an invoice without line items is never exported as reviewed', () => {
+  const doc = open({ ...sample(), line_items: [], checks: [{ code: 'row_count', ok: false, message: 'No rows.' }] });
+  const { review } = toJson(doc, 'a');
+  assert.equal(review.status, 'needs_review');
+  assert.ok(review.failed_checks.includes('No rows.'));
 });
 
 test('a scan without line items does not claim the sums hold', () => {

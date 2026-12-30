@@ -3,7 +3,7 @@ import re
 
 import pdfplumber
 
-from .values import CODES, SYMBOLS, date_order, numeric, parse_date
+from .values import CODES, SYMBOLS, currency_key, date_order, numeric, parse_date
 
 LABELS = {
     "supplier": r"(?:supplier|vendor|sold by|issued by|from|seller)(?: name)?",
@@ -27,6 +27,10 @@ ID = r"(?=[\w./-]*\d)[\w/-]+(?:\.[\w/-]+)*"
 NUM = r"\(?[-+−]?[$€£]?\s*(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)*\)?"
 CURRENCY = rf"\b(?:{CODES})\b|[€£$]"
 LABEL_RE = re.compile(r"(?<!\w)(?:" + "|".join(f"(?P<{k}>{v})" for k, v in LABELS.items()) + r")(?!\w|[-/]\w)", re.I)
+FOOTER = re.compile(r"^(?:(?:carried|brought) forward|(?:page|seite)\s*\d+|continued (?:on|from) (?:the )?(?:next )?page)\b", re.I)
+TOTAL_LINE = re.compile(
+    r"(?:" + "|".join(LABELS[k] for k in ("subtotal", "tax", "total")) + r")"
+    rf"\s*[:=]?\s*(?:(?:{CODES})|[\s\d.,%()+−£€$-])*", re.I)
 
 
 def _rows(page):
@@ -101,6 +105,14 @@ def _table_row(page, columns, row):
         return cells
 
 
+def _continuation(page, columns, row, description):
+    left, right = columns["description"]
+    bottom = description["box"][3] * page.height
+    height = bottom - description["box"][1] * page.height
+    return (row[0]["top"] - bottom <= 1.5 * height
+            and all(left <= (word["x0"] + word["x1"]) / 2 < right for word in row))
+
+
 def _formula(page, row, prev):
     line = _join(row)
     m = re.fullmatch(rf"(?:(.+?):?\s+)?({NUM})\s*[x×*]\s*({NUM})(?:\s*=\s*({NUM}))?", line, re.I)
@@ -170,7 +182,14 @@ def _label_value(page, key, words, part, offset):
         data = dict(value=SYMBOLS.get(raw, raw.upper()))
     else:
         data = {}
-    return _reading(page, selected, raw, **data)
+    reading = _reading(page, selected, raw, **data)
+    if key.endswith("_number"):
+        tail = re.match(r"\s*(?:[-–—./]\s*)?[\w./-]*\d[\w./-]*", part[m.end(1):])
+        if tail:
+            run = _span(words, m.start(1) + offset, m.end(1) + offset + tail.end())
+            if all(b["x0"] - a["x1"] <= 1.5 * a["height"] for a, b in zip(run, run[1:])):
+                reading["uncertain"] = True
+    return reading
 
 
 def read(path):
@@ -179,24 +198,34 @@ def read(path):
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
             rows, columns = _rows(page), None
+            previous = None
             for i, row in enumerate(rows):
                 line = _join(row)
                 calendar.extend(re.findall(r"(?<![\w./-])\d{1,2}[./-]\d{1,2}[./-]\d{4}(?![\w/-])", line))
                 for w in row:
                     for m in re.finditer(CURRENCY, w["text"]):
                         code = SYMBOLS.get(m[0], m[0])
-                        currencies[code] = _reading(page, [w], m[0], value=code)
+                        currencies["$" if m[0] == "$" else code] = _reading(page, [w], m[0], value=code)
                 header = _columns(page, row)
                 if header:
                     columns = header
+                    previous = None
                     continue
                 if columns:
+                    if FOOTER.match(line):
+                        columns = previous = None
+                        continue
                     cells = _table_row(page, columns, row)
                     if cells:
                         items.append(cells)
+                        previous = cells["description"]
                         continue
-                    if re.search(r"\b(?:sub[ -]?total|tax|net|total|vat|carried forward)\b", line, re.I):
+                    if TOTAL_LINE.fullmatch(line):
                         columns = None
+                    elif previous and _continuation(page, columns, row, previous):
+                        previous["uncertain"] = True
+                        continue
+                    previous = None
                 formula = _formula(page, row, rows[i-1] if i else None)
                 if formula:
                     items.append(formula)
@@ -234,8 +263,9 @@ def read(path):
                     group = max(candidates, key=lambda g: g[0]["height"])
                     if group[0]["height"] >= 11:
                         fields["supplier"] = _reading(page, group)
-    if "currency" not in fields and len(currencies) == 1:
-        fields["currency"] = next(iter(currencies.values()))
+    code = currency_key(currencies)
+    if code and ("currency" not in fields or fields["currency"]["raw"] == "$"):
+        fields["currency"] = currencies[code]
     dates = [r for k, r in fields.items() if k.endswith("_date")]
     order = date_order(calendar)
     for reading in dates:

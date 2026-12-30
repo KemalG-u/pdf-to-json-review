@@ -55,6 +55,8 @@ def test_reference_no_wrong_approvals(records):
     total = results["totals"]
     assert total["wrong_approved"] == 0
     assert total["correct_approved"] > 0
+    assert total["missing_rows"] == 0
+    assert "missing_rows" in table(results).splitlines()[0].split()
     assert total["fields"] == total["review"] + total["correct_approved"]
     for doc in records.values():
         assert set(doc["fields"]) == set(FIELDS)

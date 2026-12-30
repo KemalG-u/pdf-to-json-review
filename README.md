@@ -1,6 +1,6 @@
 # PDF to JSON, with a person on the doubtful fields
 
-A reader that is right most of the time still leaves you guessing which fields are wrong. Here every field is read twice by separate methods, and anything that disagrees or does not add up goes to a review list instead of into your data.
+A reader that is right most of the time still leaves you guessing which fields are wrong. Here a normal PDF is read twice by separate methods, and anything that disagrees or does not add up goes to a review list instead of into your data.
 
 **[Open the review page](https://kemalg-u.github.io/pdf-to-json-review/)** (no sign-up)
 
@@ -14,7 +14,7 @@ Portfolio demo with fictional invoices. The page shows recorded output from a re
 - **Agreement is not enough.** Quantity times price, line sums, and subtotal plus tax must also hold.
 - **You see why.** Each open field says what is wrong, shows both readings and marks its place on the page.
 - **Corrections count at once.** Fix an amount and the sums, the open fields and the JSON update.
-- **Honest output.** The JSON lists open fields, fields a person confirmed and sums that still fail.
+- **Honest output.** The JSON lists open fields, fields a person confirmed and sums that still fail. If a person keeps a total that does not add up, the status says `reviewed_with_failed_checks`.
 
 Try "Old total in text layer": the page shows 416.88 while the text inside the file still says 316.88. A text-only reader would return the wrong total.
 
@@ -22,12 +22,14 @@ Try "Old total in text layer": the page shows 416.88 while the text inside the f
 
 | Sample set | Fields | Approved, correct | **Approved, wrong** | Sent to review | Text layer alone, correct | Page image alone, correct |
 |---|---|---|---|---|---|---|
-| 14 reference files | 354 | 280 | **0** | 74 | 297 | 343 |
+| 14 reference files | 354 | 278 | **0** | 76 | 297 | 343 |
 | 6 files the reader never saw | 110 | 49 | **0** | 61 | 66 | 80 |
 
-The answers come from the script that draws the invoices, not from the reader. The second set was written before the reader and kept away from it until the reader was committed. It has two new layouts, and the reader was not tuned on it afterwards.
+The answers come from the script that draws the invoices, not from the reader. The second set was kept away from the reader and was never used to tune it.
 
-What this says: on unfamiliar layouts the reader asks for help more often, 61 of 110 fields, but it did not approve a wrong value. These figures hold for these 20 invoices only. They do not predict results on yours.
+Three of the six unseen files use a layout that is new to the reader. There it sent 41 of 55 fields to a person. On the other three it sent 20 of 55, most of them from one scan.
+
+**Zero here does not mean zero everywhere.** After this measurement a separate review wrote new invoices to break the reader and found three wrong approvals: an invoice number with a space was cut short, the second line of a description was dropped, and `$` was always taken as US dollars. All three now go to review and have tests ([test_review_guards.py](tests/test_review_guards.py)). The numbers above are from after that fix. Expect your own files to bring new cases, and measure on them first.
 
 ## Run it
 
@@ -48,6 +50,7 @@ pytest && npm test
 - A scan has no text layer, so there is only one reading. Every field of a scan goes to review.
 - 03/04/2026 can mean two dates. Without other evidence in the file, a person chooses.
 - If both readings make the same mistake and the sums still hold, the mistake passes.
+- If no line items are read, the invoice stays open. The page cannot add missing lines yet.
 - Corrections live in the open page. They are not saved to a server.
 
 ## What a real project would add

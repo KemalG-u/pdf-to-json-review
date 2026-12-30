@@ -8,7 +8,7 @@ from .compare import CELLS, FIELDS, NUMERIC
 from .run import batch, inputs
 
 COUNTS = ("fields", "correct_approved", "wrong_approved", "review_correct", "review_wrong",
-          "text_alone", "image_alone")
+          "missing_rows", "text_alone", "image_alone")
 ABSENT = object()
 
 
@@ -45,10 +45,12 @@ def score(record, truth):
     for key in FIELDS:
         count(key, record.get("fields", {}).get(key, {}), truth[key])
     actual, expected = record.get("line_items", []), truth["line_items"]
-    for i in range(max(len(actual), len(expected))):
+    # Missing rows contribute cells to the denominator but have no review controls.
+    counts["missing_rows"] = max(0, len(expected) - len(actual)) * len(CELLS)
+    counts["fields"] += counts["missing_rows"]
+    for i, row in enumerate(actual):
         for key in CELLS:
-            count(key, actual[i].get(key, {}) if i < len(actual) else {},
-                  expected[i][key] if i < len(expected) else ABSENT)
+            count(key, row.get(key, {}), expected[i][key] if i < len(expected) else ABSENT)
     counts["review"] = counts["review_correct"] + counts["review_wrong"]
     return counts
 

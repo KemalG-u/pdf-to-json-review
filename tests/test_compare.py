@@ -97,4 +97,8 @@ def test_measurement_counts_extra_and_missing_cells_and_actual_false_positives()
     assert counts["review_correct"] == 6
     truth["line_items"] = [{"description": "D", "quantity": "2", "unit_price": "3.00", "amount": "6.00"}]
     record["line_items"] = []
-    assert score(record, truth)["review_wrong"] == 4
+    missing = score(record, truth)
+    assert missing["fields"] == 13
+    assert missing["missing_rows"] == 4
+    assert missing["review_wrong"] == 0
+    assert missing["review"] == 6

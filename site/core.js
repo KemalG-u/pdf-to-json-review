@@ -43,12 +43,22 @@ export function problem(key, value) {
 }
 
 export function open(record) {
-  const cell = (item) => ({ ...item, value: item.value ?? '', confirmed: false, reasons: (item.reasons || []).filter((r) => !MATH.has(r.code)) });
-  return {
+  const cell = (item) => ({ ...item, value: item.value ?? '', confirmed: false, recorded: item.reasons || [], reasons: (item.reasons || []).filter((r) => !MATH.has(r.code)) });
+  const doc = {
     fields: Object.fromEntries(FIELDS.map((key) => [key, cell(record.fields[key])])),
     rows: record.line_items.map((row) => Object.fromEntries(CELLS.map((key) => [key, cell(row[key])]))),
     extra: (record.checks || []).filter((c) => !c.ok && !MATH.has(c.code)),
   };
+  // The reader checks the sums of both readings, this page only the chosen values.
+  // Where the reader was stricter, keep its reason until a person decides.
+  const results = checks(doc);
+  for (const path of paths(doc)) {
+    const field = at(doc, path);
+    const failing = new Set(results.filter((c) => c.ok === false && c.paths.includes(path)).map((c) => c.code));
+    field.reasons.push(...field.recorded.filter((r) => MATH.has(r.code) && !failing.has(r.code)));
+    delete field.recorded;
+  }
+  return doc;
 }
 
 /** Every arithmetic check, with the fields it involves. ok is null when a number is missing. */
@@ -115,18 +125,24 @@ export function toJson(doc, id) {
   const clean = (key, value) => {
     const text = String(value).trim();
     if (!text) return null;
-    return MONEY.has(key) && cents(text) !== null ? show(cents(text)).replaceAll(',', '') : text;
+    if (problem(key, text)) return null; // Stays in open_fields, so the gap is visible.
+    if (key === 'quantity') return text.replaceAll(',', '');
+    if (!MONEY.has(key)) return text;
+    const [whole, part = ''] = text.replaceAll(',', '').split('.');
+    return `${whole}.${part.padEnd(2, '0')}`; // Never rounds: 0.035 stays 0.035.
   };
-  const open_ = paths(doc).filter((p) => status(doc, p, results).status === 'review');
+  const left = paths(doc).filter((p) => status(doc, p, results).status === 'review');
+  const failed = results.filter((c) => c.ok === false).map((c) => c.message);
+  if (!doc.rows.length) failed.push('No line items were read.', ...doc.extra.map((c) => c.message));
   return {
     document: id,
     ...Object.fromEntries(FIELDS.map((k) => [k, clean(k, doc.fields[k].value)])),
     line_items: doc.rows.map((row) => Object.fromEntries(CELLS.map((k) => [k, clean(k, row[k].value)]))),
     review: {
-      status: open_.length ? 'needs_review' : 'reviewed',
-      open_fields: open_.map((p) => p.replace('fields.', '').replace('rows.', 'line_items.')),
+      status: left.length || !doc.rows.length ? 'needs_review' : failed.length ? 'reviewed_with_failed_checks' : 'reviewed',
+      open_fields: left.map((p) => p.replace('fields.', '').replace('rows.', 'line_items.')),
       confirmed_by_person: paths(doc).filter((p) => at(doc, p).confirmed).map((p) => p.replace('fields.', '').replace('rows.', 'line_items.')),
-      failed_checks: results.filter((c) => c.ok === false).map((c) => c.message),
+      failed_checks: failed,
     },
   };
 }

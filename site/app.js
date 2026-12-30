@@ -30,6 +30,7 @@ const named = (id) => id.replace(/^\w+?-/, '').replaceAll('-', ' ').replace(/^./
 const title = (entry) => entry.record.fields.supplier.value || entry.id;
 
 function drawList() {
+  const focused = $('docs').contains(document.activeElement);
   $('docs').replaceChildren(...list.flatMap((id, i) => {
     const entry = cache.get(id);
     const heading = i && entry.set !== cache.get(list[i - 1]).set ? [el('li', { className: 'heading' }, 'New to the reader')] : [];
@@ -37,6 +38,7 @@ function drawList() {
     return [...heading, el('li', {}, el('button', { type: 'button', 'aria-current': String(entry === current), onclick: () => select(id) },
       el('span', {}, entry.label), el('span', { className: 'open-count' + (n ? '' : ' none'), 'aria-label': n ? `${n} fields to review` : 'nothing to review' }, n ? String(n) : '✓')))];
   }));
+  if (focused) $('docs').querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
 }
 
 function drawPages() {
@@ -85,12 +87,12 @@ function fieldRow(path) {
   const { text, image } = field.readings || {};
   const differ = text?.value !== image?.value;
   for (const [kind, reading, name] of [['text', text, 'Text layer'], ['image', image, 'Page image']]) {
-    if (differ && reading?.value) choices.append(el('button', { type: 'button', className: `pick ${kind}`, onclick: () => change(reading.value) }, `${name}: ${reading.value}`));
+    if (differ && reading?.value) choices.append(el('button', { type: 'button', className: `pick ${kind}`, 'data-value': reading.value, onclick: () => change(reading.value) }, `${name}: ${reading.value}`));
   }
   for (const value of field.candidates || []) {
-    choices.append(el('button', { type: 'button', className: 'pick', onclick: () => change(value) }, value));
+    choices.append(el('button', { type: 'button', className: 'pick', 'data-value': value, onclick: () => change(value) }, value));
   }
-  const confirm = el('button', { type: 'button', className: 'pick', onclick: () => change(input.value) }, 'Confirm as is');
+  const confirm = el('button', { type: 'button', className: 'pick keep', onclick: () => change(input.value) }, 'Keep');
   choices.append(confirm);
   return el('div', { className: 'field', 'data-path': path, onclick: () => activate(path) },
     el('label', { htmlFor: id }, LABELS[key]), input, el('span', { className: 'state' }), el('div', { className: 'why', id: id + '-why' }), choices);
@@ -119,10 +121,13 @@ function refresh() {
     row.querySelector('.why').replaceChildren(...[...why].map((t) => el('p', {}, t)));
     row.querySelector('.choices').hidden = !review;
     row.querySelector('.choices').style.display = review ? '' : 'none';
-    row.querySelector('.choices .pick:last-child').textContent = field.value ? 'Confirm as is' : 'Confirm: not on the invoice';
-    row.querySelector('.choices .pick:last-child').hidden = Boolean(bad);
+    // Name the value being kept. When a button for it is already there, one is enough.
+    const keep = row.querySelector('.keep');
+    keep.textContent = field.value ? `Keep ${field.value}` : 'Confirm: not on the invoice';
+    keep.style.display = bad || [...row.querySelectorAll('.pick:not(.keep)')].some((b) => b.dataset.value === String(field.value)) ? 'none' : '';
   });
-  $('summary').textContent = left ? `${left} of ${paths(doc).length} fields need you` : `All ${paths(doc).length} fields are settled`;
+  const noLines = doc.rows.length ? '' : ' No line items were read, so this invoice stays open.';
+  $('summary').textContent = noLines ? `${left} of ${paths(doc).length} fields need you.${noLines}` : left ? `${left} of ${paths(doc).length} fields need you` : `All ${paths(doc).length} fields are settled`;
   $('next').disabled = !left;
   const bad = results.filter((c) => c.ok === false);
   const good = results.filter((c) => c.ok).length;
@@ -171,7 +176,7 @@ function drawResults(sets) {
   const head = ['Sample set', 'Fields', 'Approved, correct', 'Approved, wrong', 'Sent to review', 'Text layer alone', 'Page image alone'];
   const row = (s) => [s.name, s.fields, s.correct_approved, s.wrong_approved, s.review, s.text_alone, s.image_alone];
   $('results').replaceChildren(
-    el('p', {}, 'The number that matters is “approved, wrong”: a mistake nobody would look at. The second set was written before the reader and kept away from it until the reader was finished. These figures hold for these samples only.'),
+    el('p', {}, 'The number that matters is “approved, wrong”: a mistake nobody would look at. The second set was never shown to the reader or used to tune it. These figures hold for these samples only. A later review with new files still found three wrong approvals, now fixed and tested, so measure on your own files first.'),
     el('div', { className: 'scroll', tabIndex: 0, role: 'region', 'aria-label': 'Results table' }, el('table', {},
       el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, ...sets.map((s) => el('tr', {}, ...row(s).map((v, i) => el(i ? 'td' : 'th', i ? {} : { scope: 'row' }, String(v)))))))));

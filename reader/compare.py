@@ -44,6 +44,8 @@ def compare_field(name, text, image):
     for r in (text, image):
         if not r:
             continue
+        if name == "currency" and r["raw"] == "$":
+            _review(field, "ambiguous_currency", "The invoice only shows $, which several currencies use.")
         if r.get("ambiguous"):
             choices = r.get("candidates", [])
             field["candidates"] = list(dict.fromkeys(field.get("candidates", []) + choices))
@@ -52,7 +54,11 @@ def compare_field(name, text, image):
         elif r.get("value") in (None, "") or (name in NUMERIC and _decimal(r["value"]) is None):
             _review(field, "low_confidence", f"Could not validate {r['raw']}.")
         if r.get("uncertain"):
-            _review(field, "low_confidence", f"More than one value was found for {name.replace('_', ' ')}.")
+            label = {"description": "description", "invoice_number": "invoice number",
+                     "po_number": "purchase order number"}.get(name)
+            message = (f"Check the full {label} on the invoice." if label else
+                       f"More than one value was found for {name.replace('_', ' ')}.")
+            _review(field, "low_confidence", message)
         if r.get("confidence", 100) < MIN_CONFIDENCE:
             _review(field, "low_confidence", f"OCR confidence for {r['raw']} is {r['confidence']:.0f} out of 100.")
     return field

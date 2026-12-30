@@ -8,7 +8,7 @@ body { margin: 0; color: var(--ink); background: #fff; font: 15px/1.45 "Public S
 h1, h2, p { margin: 0; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 header { padding: 22px 24px 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 48px; align-items: end; }
-h1 { font-size: clamp(1.5rem, 2.4vw, 2.05rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 700; max-width: 20ch; grid-row: span 2; text-wrap: balance; }
+h1 { font-size: clamp(1.5rem, 2.4vw, 2.05rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 700; max-width: 23ch; grid-row: span 2; text-wrap: balance; }
 header p { max-width: 68ch; }
 .note { font-size: .8125rem; color: var(--soft); }
 .ink-text, .ink-image { font-weight: 600; text-decoration: underline 3px; text-underline-offset: 3px; }

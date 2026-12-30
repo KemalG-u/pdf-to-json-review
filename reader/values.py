@@ -11,6 +11,14 @@ _MONTH_NUMBER["sept"] = 9
 _NUM_DATE = re.compile(r"(\d{1,2})([./-])(\d{1,2})\2(\d{4})")
 
 
+def currency_key(keys):
+    """A dollar sign adds no currency evidence alongside an explicit dollar code."""
+    codes = set(keys)
+    if codes & {"USD", "CAD", "AUD", "NZD", "HKD", "SGD"}:
+        codes.discard("$")
+    return next(iter(codes)) if len(codes) == 1 else None
+
+
 def number(raw):
     """Return a Decimal or None and, if ambiguous, both possible Decimals."""
     s = re.sub(rf"\b(?:{CODES})\b|[£€$]", "", raw, flags=re.I).strip()
