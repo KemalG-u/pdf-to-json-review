@@ -1,0 +1,25 @@
+{
+ "supplier": "Osprey Lighting Ltd",
+ "invoice_number": "OL-6120",
+ "invoice_date": "2026-10-11",
+ "due_date": "2026-11-10",
+ "po_number": "Q4-118",
+ "currency": "GBP",
+ "subtotal": "902.40",
+ "tax": "180.48",
+ "total": "1082.88",
+ "line_items": [
+  {
+   "description": "Pendant lamp",
+   "quantity": "5",
+   "unit_price": "129.00",
+   "amount": "645.00"
+  },
+  {
+   "description": "Dimmer switch",
+   "quantity": "11",
+   "unit_price": "23.40",
+   "amount": "257.40"
+  }
+ ]
+}

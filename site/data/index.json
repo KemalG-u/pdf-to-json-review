@@ -1,0 +1,84 @@
+{
+ "documents": [
+  {
+   "id": "01-ruled-table",
+   "set": "reference"
+  },
+  {
+   "id": "02-plain-serif",
+   "set": "reference"
+  },
+  {
+   "id": "03-european",
+   "set": "reference"
+  },
+  {
+   "id": "04-letter",
+   "set": "reference"
+  },
+  {
+   "id": "05-total-on-top",
+   "set": "reference"
+  },
+  {
+   "id": "06-two-pages",
+   "set": "reference"
+  },
+  {
+   "id": "07-scan",
+   "set": "reference"
+  },
+  {
+   "id": "08-scan-rough",
+   "set": "reference"
+  },
+  {
+   "id": "09-text-and-image",
+   "set": "reference"
+  },
+  {
+   "id": "10-missing-fields",
+   "set": "reference"
+  },
+  {
+   "id": "11-total-does-not-add-up",
+   "set": "reference"
+  },
+  {
+   "id": "12-line-does-not-add-up",
+   "set": "reference"
+  },
+  {
+   "id": "13-old-total-in-text-layer",
+   "set": "reference"
+  },
+  {
+   "id": "14-ambiguous-date",
+   "set": "reference"
+  },
+  {
+   "id": "h1-sidebar",
+   "set": "holdout"
+  },
+  {
+   "id": "h2-receipt",
+   "set": "holdout"
+  },
+  {
+   "id": "h3-known-layout",
+   "set": "holdout"
+  },
+  {
+   "id": "h4-european-scan",
+   "set": "holdout"
+  },
+  {
+   "id": "h5-sidebar-wrong-tax",
+   "set": "holdout"
+  },
+  {
+   "id": "h6-letter",
+   "set": "holdout"
+  }
+ ]
+}

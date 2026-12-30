@@ -7,5 +7,6 @@ dist/
 tests/.gate/
 tests/tmp*/
 tests/_recorded/
-site/data/
+
 node_modules/
+.arama/

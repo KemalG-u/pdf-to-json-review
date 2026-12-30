@@ -1,0 +1,31 @@
+{
+ "supplier": "Juniper Supplies",
+ "invoice_number": "J-2209",
+ "invoice_date": "2026-09-26",
+ "due_date": "2026-10-26",
+ "po_number": null,
+ "currency": "USD",
+ "subtotal": "545.75",
+ "tax": "27.29",
+ "total": "573.04",
+ "line_items": [
+  {
+   "description": "Nitrile gloves, box",
+   "quantity": "30",
+   "unit_price": "12.35",
+   "amount": "370.50"
+  },
+  {
+   "description": "Hand soap, 5 l",
+   "quantity": "4",
+   "unit_price": "27.80",
+   "amount": "111.20"
+  },
+  {
+   "description": "Mop heads",
+   "quantity": "7",
+   "unit_price": "9.15",
+   "amount": "64.05"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "name": "14 reference files",
+  "fields": 354,
+  "correct_approved": 280,
+  "wrong_approved": 0,
+  "review": 74,
+  "text_alone": "297 correct",
+  "image_alone": "343 correct"
+ },
+ {
+  "name": "6 files the reader never saw",
+  "fields": 110,
+  "correct_approved": 49,
+  "wrong_approved": 0,
+  "review": 61,
+  "text_alone": "66 correct",
+  "image_alone": "80 correct"
+ }
+]

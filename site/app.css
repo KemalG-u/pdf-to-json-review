@@ -94,3 +94,4 @@ footer span { color: var(--soft); } footer a { color: inherit; }
   .field input, button.pick { min-height: 40px; }
   .why, .choices { grid-column: 1 / -1; }
 }
+.heading { padding: 14px 8px 4px; font-size: .8125rem; font-weight: 600; color: var(--soft); white-space: nowrap; }

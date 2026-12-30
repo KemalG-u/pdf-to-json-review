@@ -1,0 +1,492 @@
+{
+  "id": "h5-sidebar-wrong-tax",
+  "pages": [
+    {
+      "image": "h5-sidebar-wrong-tax-p1.webp",
+      "width": 1240,
+      "height": 1753
+    }
+  ],
+  "recorded_at": "2026-12-30T00:23:39.202272+00:00",
+  "tools": {
+    "pdfplumber": "0.11.11",
+    "pypdfium2": "5.16.1",
+    "Pillow": "13.0.0",
+    "tesseract": "tesseract v5.4.0.20240606"
+  },
+  "fields": {
+    "supplier": {
+      "value": "Osprey Lighting Ltd",
+      "status": "approved",
+      "reasons": [],
+      "readings": {
+        "text": {
+          "raw": "Osprey Lighting Ltd",
+          "page": 0,
+          "box": [
+            0.041997353830729826,
+            0.05996509281856133,
+            0.23352544602869652,
+            0.07421873979231015
+          ],
+          "value": "Osprey Lighting Ltd"
+        },
+        "image": {
+          "raw": "Osprey Lighting Ltd",
+          "page": 0,
+          "box": [
+            0.042724707779121296,
+            0.06100342075256554,
+            0.2321644498186215,
+            0.07440136830102623
+          ],
+          "confidence": 96.51,
+          "value": "Osprey Lighting Ltd"
+        }
+      }
+    },
+    "invoice_number": {
+      "value": null,
+      "status": "review",
+      "reasons": [
+        {
+          "code": "missing",
+          "message": "Neither reader found this field."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": null
+      }
+    },
+    "invoice_date": {
+      "value": "2026-11-22",
+      "status": "approved",
+      "reasons": [],
+      "readings": {
+        "text": {
+          "raw": "22 Nov 2026",
+          "page": 0,
+          "box": [
+            0.041997353830729826,
+            0.1868142362575245,
+            0.1467723521676346,
+            0.19988007931679425
+          ],
+          "value": "2026-11-22"
+        },
+        "image": {
+          "raw": "22 Nov 2026",
+          "page": 0,
+          "box": [
+            0.042321644498186206,
+            0.1878563283922463,
+            0.14590890769850867,
+            0.19754846066134552
+          ],
+          "confidence": 96.75,
+          "value": "2026-11-22"
+        }
+      }
+    },
+    "due_date": {
+      "value": "2026-12-22",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the PDF text supplied a reading: 22 Dec 2026."
+        }
+      ],
+      "readings": {
+        "text": {
+          "raw": "22 Dec 2026",
+          "page": 0,
+          "box": [
+            0.041997353830729826,
+            0.23670200066564537,
+            0.1467723521676346,
+            0.24976784372491512
+          ],
+          "value": "2026-12-22"
+        },
+        "image": null
+      }
+    },
+    "po_number": {
+      "value": null,
+      "status": "review",
+      "reasons": [
+        {
+          "code": "missing",
+          "message": "Neither reader found this field."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": null
+      }
+    },
+    "currency": {
+      "value": "GBP",
+      "status": "approved",
+      "reasons": [],
+      "readings": {
+        "text": {
+          "raw": "GBP",
+          "page": 0,
+          "box": [
+            0.041997353830729826,
+            0.2865897650737662,
+            0.08102465479855045,
+            0.299655608133036
+          ],
+          "value": "GBP"
+        },
+        "image": {
+          "raw": "GBP",
+          "page": 0,
+          "box": [
+            0.042724707779121296,
+            0.2873432155074116,
+            0.08020959290608626,
+            0.2973204104903079
+          ],
+          "confidence": 96.77,
+          "value": "GBP"
+        }
+      }
+    },
+    "subtotal": {
+      "value": null,
+      "status": "review",
+      "reasons": [
+        {
+          "code": "missing",
+          "message": "Neither reader found this field."
+        },
+        {
+          "code": "row_count",
+          "message": "PDF text has 2 line items. The page image has 0."
+        },
+        {
+          "code": "sum_math",
+          "message": "Subtotal: Some numbers are missing or unclear."
+        },
+        {
+          "code": "total_math",
+          "message": "Total: Some numbers are missing or unclear."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": null
+      }
+    },
+    "tax": {
+      "value": null,
+      "status": "review",
+      "reasons": [
+        {
+          "code": "missing",
+          "message": "Neither reader found this field."
+        },
+        {
+          "code": "total_math",
+          "message": "Total: Some numbers are missing or unclear."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": null
+      }
+    },
+    "total": {
+      "value": null,
+      "status": "review",
+      "reasons": [
+        {
+          "code": "missing",
+          "message": "Neither reader found this field."
+        },
+        {
+          "code": "total_math",
+          "message": "Total: Some numbers are missing or unclear."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": null
+      }
+    }
+  },
+  "line_items": [
+    {
+      "description": {
+        "value": "Wall light",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the PDF text supplied a reading: Wall light."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          }
+        ],
+        "readings": {
+          "text": {
+            "raw": "Wall light",
+            "page": 0,
+            "box": [
+              0.5207671875010499,
+              0.1497464394983762,
+              0.5889036943560259,
+              0.1616244786431669
+            ],
+            "value": "Wall light"
+          },
+          "image": null
+        }
+      },
+      "quantity": {
+        "value": null,
+        "status": "review",
+        "reasons": [
+          {
+            "code": "missing",
+            "message": "Neither reader found this field."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 1: Some numbers are missing or unclear."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": null
+        }
+      },
+      "unit_price": {
+        "value": "64.50",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the PDF text supplied a reading: 64.50."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 1: Some numbers are missing or unclear."
+          }
+        ],
+        "readings": {
+          "text": {
+            "raw": "64.50",
+            "page": 0,
+            "box": [
+              0.9075722236893297,
+              0.1497464394983762,
+              0.949603175403124,
+              0.1616244786431669
+            ],
+            "value": "64.50"
+          },
+          "image": null
+        }
+      },
+      "amount": {
+        "value": "516.00",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the PDF text supplied a reading: 516.00."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 1: Some numbers are missing or unclear."
+          },
+          {
+            "code": "sum_math",
+            "message": "Subtotal: Some numbers are missing or unclear."
+          }
+        ],
+        "readings": {
+          "text": {
+            "raw": "516.00",
+            "page": 0,
+            "box": [
+              0.4357981412307173,
+              0.1497464394983762,
+              0.487169304436466,
+              0.1616244786431669
+            ],
+            "value": "516.00"
+          },
+          "image": null
+        }
+      }
+    },
+    {
+      "description": {
+        "value": "LED strip, 5 m",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the PDF text supplied a reading: LED strip, 5 m."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          }
+        ],
+        "readings": {
+          "text": {
+            "raw": "LED strip, 5 m",
+            "page": 0,
+            "box": [
+              0.5207671875010499,
+              0.17825373344587384,
+              0.6271884821081192,
+              0.19013177259066452
+            ],
+            "value": "LED strip, 5 m"
+          },
+          "image": null
+        }
+      },
+      "quantity": {
+        "value": null,
+        "status": "review",
+        "reasons": [
+          {
+            "code": "missing",
+            "message": "Neither reader found this field."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 2: Some numbers are missing or unclear."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": null
+        }
+      },
+      "unit_price": {
+        "value": "31.25",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the PDF text supplied a reading: 31.25."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 2: Some numbers are missing or unclear."
+          }
+        ],
+        "readings": {
+          "text": {
+            "raw": "31.25",
+            "page": 0,
+            "box": [
+              0.9075722236893298,
+              0.17825373344587384,
+              0.949603175403124,
+              0.19013177259066452
+            ],
+            "value": "31.25"
+          },
+          "image": null
+        }
+      },
+      "amount": {
+        "value": "375.00",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the PDF text supplied a reading: 375.00."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 2 line items. The page image has 0."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 2: Some numbers are missing or unclear."
+          },
+          {
+            "code": "sum_math",
+            "message": "Subtotal: Some numbers are missing or unclear."
+          }
+        ],
+        "readings": {
+          "text": {
+            "raw": "375.00",
+            "page": 0,
+            "box": [
+              0.4357981412307173,
+              0.17825373344587384,
+              0.487169304436466,
+              0.19013177259066452
+            ],
+            "value": "375.00"
+          },
+          "image": null
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "code": "row_count",
+      "ok": false,
+      "message": "PDF text has 2 line items. The page image has 0."
+    },
+    {
+      "code": "line_math",
+      "ok": false,
+      "message": "Line 1: Some numbers are missing or unclear."
+    },
+    {
+      "code": "line_math",
+      "ok": false,
+      "message": "Line 2: Some numbers are missing or unclear."
+    },
+    {
+      "code": "sum_math",
+      "ok": false,
+      "message": "Subtotal: Some numbers are missing or unclear."
+    },
+    {
+      "code": "total_math",
+      "ok": false,
+      "message": "Total: Some numbers are missing or unclear."
+    }
+  ]
+}

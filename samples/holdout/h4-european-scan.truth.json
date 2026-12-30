@@ -1,0 +1,25 @@
+{
+ "supplier": "Falke Verpackung GmbH",
+ "invoice_number": "FV-88017",
+ "invoice_date": "2026-10-28",
+ "due_date": "2026-11-27",
+ "po_number": "B-90044",
+ "currency": "EUR",
+ "subtotal": "388.30",
+ "tax": "73.78",
+ "total": "462.08",
+ "line_items": [
+  {
+   "description": "Karton, 40 x 30",
+   "quantity": "250",
+   "unit_price": "1.15",
+   "amount": "287.50"
+  },
+  {
+   "description": "Klebeband",
+   "quantity": "36",
+   "unit_price": "2.80",
+   "amount": "100.80"
+  }
+ ]
+}

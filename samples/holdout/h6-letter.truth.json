@@ -1,0 +1,25 @@
+{
+ "supplier": "Pell & Moor Translators",
+ "invoice_number": "PM-0931",
+ "invoice_date": "2026-09-01",
+ "due_date": "2026-10-01",
+ "po_number": null,
+ "currency": "EUR",
+ "subtotal": "765.00",
+ "tax": "0.00",
+ "total": "765.00",
+ "line_items": [
+  {
+   "description": "Contract translation",
+   "quantity": "4.5",
+   "unit_price": "120.00",
+   "amount": "540.00"
+  },
+  {
+   "description": "Proofreading",
+   "quantity": "3",
+   "unit_price": "75.00",
+   "amount": "225.00"
+  }
+ ]
+}

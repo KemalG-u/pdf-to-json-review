@@ -30,11 +30,12 @@ const named = (id) => id.replace(/^\w+?-/, '').replaceAll('-', ' ').replace(/^./
 const title = (entry) => entry.record.fields.supplier.value || entry.id;
 
 function drawList() {
-  $('docs').replaceChildren(...list.map((id) => {
+  $('docs').replaceChildren(...list.flatMap((id, i) => {
     const entry = cache.get(id);
+    const heading = i && entry.set !== cache.get(list[i - 1]).set ? [el('li', { className: 'heading' }, 'New to the reader')] : [];
     const n = openCount(entry);
-    return el('li', {}, el('button', { type: 'button', 'aria-current': String(entry === current), onclick: () => select(id) },
-      el('span', {}, entry.label), el('span', { className: 'open-count' + (n ? '' : ' none'), 'aria-label': n ? `${n} fields to review` : 'nothing to review' }, n ? String(n) : '✓')));
+    return [...heading, el('li', {}, el('button', { type: 'button', 'aria-current': String(entry === current), onclick: () => select(id) },
+      el('span', {}, entry.label), el('span', { className: 'open-count' + (n ? '' : ' none'), 'aria-label': n ? `${n} fields to review` : 'nothing to review' }, n ? String(n) : '✓')))];
   }));
 }
 
@@ -155,7 +156,9 @@ $('next').addEventListener('click', () => {
   const from = rows.findIndex((r) => r.dataset.path === active);
   const next = [...rows.slice(from + 1), ...rows.slice(0, from + 1)].find((r) => r.classList.contains('review'));
   if (!next) return;
-  next.scrollIntoView({ block: 'center' });
+  const box = $('fields');
+  if (box.scrollHeight > box.clientHeight) box.scrollTop = next.offsetTop - box.offsetTop - 90; // Leave the window where it is.
+  else next.scrollIntoView({ block: 'center' });
   next.querySelector('input').focus({ preventScroll: true });
 });
 $('download').addEventListener('click', () => {
@@ -179,7 +182,7 @@ try {
   const records = await Promise.all(index.documents.map((d) => getJson(`data/${d.id}.json`)));
   records.forEach((record, i) => {
     if (record.error) return;
-    cache.set(record.id, { id: record.id, label: named(record.id), record, doc: open(record) });
+    cache.set(record.id, { id: record.id, label: named(record.id), set: index.documents[i].set, record, doc: open(record) });
     list.push(record.id);
   });
   const start = '13-old-total-in-text-layer';

@@ -1,0 +1,31 @@
+{
+ "supplier": "Alder Workwear",
+ "invoice_number": "AW-4471",
+ "invoice_date": "2026-11-03",
+ "due_date": "2026-12-03",
+ "po_number": "W-3090",
+ "currency": "USD",
+ "subtotal": "1001.30",
+ "tax": "88.87",
+ "total": "1090.17",
+ "line_items": [
+  {
+   "description": "Hi-vis vest",
+   "quantity": "60",
+   "unit_price": "7.95",
+   "amount": "477.00"
+  },
+  {
+   "description": "Work gloves, pair",
+   "quantity": "48",
+   "unit_price": "5.60",
+   "amount": "268.80"
+  },
+  {
+   "description": "Knee pads",
+   "quantity": "14",
+   "unit_price": "18.25",
+   "amount": "255.50"
+  }
+ ]
+}

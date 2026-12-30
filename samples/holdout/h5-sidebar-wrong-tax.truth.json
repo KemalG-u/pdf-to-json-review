@@ -1,0 +1,25 @@
+{
+ "supplier": "Osprey Lighting Ltd",
+ "invoice_number": "OL-6188",
+ "invoice_date": "2026-11-22",
+ "due_date": "2026-12-22",
+ "po_number": null,
+ "currency": "GBP",
+ "subtotal": "891.00",
+ "tax": "187.20",
+ "total": "1069.20",
+ "line_items": [
+  {
+   "description": "Wall light",
+   "quantity": "8",
+   "unit_price": "64.50",
+   "amount": "516.00"
+  },
+  {
+   "description": "LED strip, 5 m",
+   "quantity": "12",
+   "unit_price": "31.25",
+   "amount": "375.00"
+  }
+ ]
+}

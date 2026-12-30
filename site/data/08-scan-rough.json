@@ -1,0 +1,565 @@
+{
+  "id": "08-scan-rough",
+  "pages": [
+    {
+      "image": "08-scan-rough-p1.webp",
+      "width": 1240,
+      "height": 1753
+    }
+  ],
+  "recorded_at": "2026-12-30T00:23:26.468382+00:00",
+  "tools": {
+    "pdfplumber": "0.11.11",
+    "pypdfium2": "5.16.1",
+    "Pillow": "13.0.0",
+    "tesseract": "tesseract v5.4.0.20240606"
+  },
+  "fields": {
+    "supplier": {
+      "value": "Linden Print House",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: Linden Print House."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "Linden Print House",
+          "page": 0,
+          "box": [
+            0.11393196695888663,
+            0.061307687069813044,
+            0.3956493533375235,
+            0.08188141608994054
+          ],
+          "confidence": 95.63,
+          "value": "Linden Print House"
+        }
+      }
+    },
+    "invoice_number": {
+      "value": "LP/3391",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: LP/3391."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "LP/3391",
+          "page": 0,
+          "box": [
+            0.26347992589216507,
+            0.11846209210626801,
+            0.32537135143483265,
+            0.12862890856153175
+          ],
+          "confidence": 87.0,
+          "value": "LP/3391"
+        }
+      }
+    },
+    "invoice_date": {
+      "value": "2026-11-09",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: 9 Nov 2026."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "9 Nov 2026",
+          "page": 0,
+          "box": [
+            0.261778510520912,
+            0.13868353712815845,
+            0.34824601707853425,
+            0.1488688111368766
+          ],
+          "confidence": 94.55,
+          "value": "2026-11-09"
+        }
+      }
+    },
+    "due_date": {
+      "value": "2026-12-09",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: 9 Dec 2026."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "9 Dec 2026",
+          "page": 0,
+          "box": [
+            0.2612790664027954,
+            0.1586348879437079,
+            0.3457385979223908,
+            0.1690803060980845
+          ],
+          "confidence": 95.58,
+          "value": "2026-12-09"
+        }
+      }
+    },
+    "po_number": {
+      "value": "NF-601",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: NF-601."
+        },
+        {
+          "code": "low_confidence",
+          "message": "OCR confidence for NF-601 is 48 out of 100."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "NF-601",
+          "page": 0,
+          "box": [
+            0.26159266049376806,
+            0.1788812081173049,
+            0.31622301754822424,
+            0.18867345472906027
+          ],
+          "confidence": 47.54,
+          "value": "NF-601"
+        }
+      }
+    },
+    "currency": {
+      "value": "GBP",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: GBP."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "GBP",
+          "page": 0,
+          "box": [
+            0.6943004810532172,
+            0.383512579926087,
+            0.741711976164655,
+            0.3946403724785239
+          ],
+          "confidence": 96.94,
+          "value": "GBP"
+        }
+      }
+    },
+    "subtotal": {
+      "value": "344.75",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: 344.75."
+        },
+        {
+          "code": "row_count",
+          "message": "PDF text has 0 line items. The page image has 2."
+        },
+        {
+          "code": "sum_math",
+          "message": "Subtotal: PDF text: Some numbers are missing or unclear. Page image: Sum of 2 line amounts = 344.75. Printed value: 344.75."
+        },
+        {
+          "code": "total_math",
+          "message": "Total: PDF text: Some numbers are missing or unclear. Page image: 344.75 + 68.95 = 413.70. Printed value: 413.70."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "344.75",
+          "page": 0,
+          "box": [
+            0.8525545204334406,
+            0.3426999471544455,
+            0.9027588910951991,
+            0.35272248772981163
+          ],
+          "confidence": 96.53,
+          "value": "344.75"
+        }
+      }
+    },
+    "tax": {
+      "value": "68.95",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: 68.95."
+        },
+        {
+          "code": "total_math",
+          "message": "Total: PDF text: Some numbers are missing or unclear. Page image: 344.75 + 68.95 = 413.70. Printed value: 413.70."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "68.95",
+          "page": 0,
+          "box": [
+            0.8617060184614109,
+            0.36419579518501116,
+            0.9022313092802873,
+            0.37381391573482103
+          ],
+          "confidence": 95.71,
+          "value": "68.95"
+        }
+      }
+    },
+    "total": {
+      "value": "413.70",
+      "status": "review",
+      "reasons": [
+        {
+          "code": "single_reading",
+          "message": "Only the page image supplied a reading: 413.70."
+        },
+        {
+          "code": "total_math",
+          "message": "Total: PDF text: Some numbers are missing or unclear. Page image: 344.75 + 68.95 = 413.70. Printed value: 413.70."
+        }
+      ],
+      "readings": {
+        "text": null,
+        "image": {
+          "raw": "413.70",
+          "page": 0,
+          "box": [
+            0.8514923223794181,
+            0.3854528417591943,
+            0.9017037274653754,
+            0.3957604016319254
+          ],
+          "confidence": 96.28,
+          "value": "413.70"
+        }
+      }
+    }
+  },
+  "line_items": [
+    {
+      "description": {
+        "value": "Poster, A2",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: Poster, A2."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "Poster, A2",
+            "page": 0,
+            "box": [
+              0.1084340022333804,
+              0.2588161100830698,
+              0.18403452654338154,
+              0.26943709686730277
+            ],
+            "confidence": 91.13,
+            "value": "Poster, A2"
+          }
+        }
+      },
+      "quantity": {
+        "value": "75",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: 75."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 1: PDF text: Some numbers are missing or unclear. Page image: 75 × 3.85 = 288.75. Printed value: 288.75."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "75",
+            "page": 0,
+            "box": [
+              0.5767151668304338,
+              0.2648821146370264,
+              0.5930744129509994,
+              0.27477177196108815
+            ],
+            "confidence": 96.37,
+            "value": "75"
+          }
+        }
+      },
+      "unit_price": {
+        "value": "3.85",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: 3.85."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 1: PDF text: Some numbers are missing or unclear. Page image: 75 × 3.85 = 288.75. Printed value: 288.75."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "3.85",
+            "page": 0,
+            "box": [
+              0.7137358102617812,
+              0.26685864425043365,
+              0.744193088193728,
+              0.27663740833907596
+            ],
+            "confidence": 94.04,
+            "value": "3.85"
+          }
+        }
+      },
+      "amount": {
+        "value": "288.75",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: 288.75."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 1: PDF text: Some numbers are missing or unclear. Page image: 75 × 3.85 = 288.75. Printed value: 288.75."
+          },
+          {
+            "code": "sum_math",
+            "message": "Subtotal: PDF text: Some numbers are missing or unclear. Page image: Sum of 2 line amounts = 344.75. Printed value: 344.75."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "288.75",
+            "page": 0,
+            "box": [
+              0.8551824400858263,
+              0.2688898991975953,
+              0.9041778050702495,
+              0.2788975146819374
+            ],
+            "confidence": 90.61,
+            "value": "288.75"
+          }
+        }
+      }
+    },
+    {
+      "description": {
+        "value": "Folding service",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: Folding service."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "Folding service",
+            "page": 0,
+            "box": [
+              0.10732755792105286,
+              0.28474789111294274,
+              0.22047056804624132,
+              0.2983967293952016
+            ],
+            "confidence": 95.5,
+            "value": "Folding service"
+          }
+        }
+      },
+      "quantity": {
+        "value": "2",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: 2."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 2: PDF text: Some numbers are missing or unclear. Page image: 2 × 28.00 = 56.00. Printed value: 56.00."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "2",
+            "page": 0,
+            "box": [
+              0.5849410758621338,
+              0.29121334066211424,
+              0.5924272459247075,
+              0.30070852802130243
+            ],
+            "confidence": 96.18,
+            "value": "2"
+          }
+        }
+      },
+      "unit_price": {
+        "value": "28.00",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: 28.00."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 2: PDF text: Some numbers are missing or unclear. Page image: 2 × 28.00 = 56.00. Printed value: 56.00."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "28.00",
+            "page": 0,
+            "box": [
+              0.70382663413345,
+              0.29296599391016304,
+              0.7439489230598813,
+              0.30257913942963155
+            ],
+            "confidence": 93.75,
+            "value": "28.00"
+          }
+        }
+      },
+      "amount": {
+        "value": "56.00",
+        "status": "review",
+        "reasons": [
+          {
+            "code": "single_reading",
+            "message": "Only the page image supplied a reading: 56.00."
+          },
+          {
+            "code": "row_count",
+            "message": "PDF text has 0 line items. The page image has 2."
+          },
+          {
+            "code": "line_math",
+            "message": "Line 2: PDF text: Some numbers are missing or unclear. Page image: 2 × 28.00 = 56.00. Printed value: 56.00."
+          },
+          {
+            "code": "sum_math",
+            "message": "Subtotal: PDF text: Some numbers are missing or unclear. Page image: Sum of 2 line amounts = 344.75. Printed value: 344.75."
+          }
+        ],
+        "readings": {
+          "text": null,
+          "image": {
+            "raw": "56.00",
+            "page": 0,
+            "box": [
+              0.8638113510099716,
+              0.2952261002530244,
+              0.9039336399364027,
+              0.304839245772493
+            ],
+            "confidence": 94.21,
+            "value": "56.00"
+          }
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "code": "row_count",
+      "ok": false,
+      "message": "PDF text has 0 line items. The page image has 2."
+    },
+    {
+      "code": "line_math",
+      "ok": false,
+      "message": "Line 1: PDF text: Some numbers are missing or unclear. Page image: 75 × 3.85 = 288.75. Printed value: 288.75."
+    },
+    {
+      "code": "line_math",
+      "ok": false,
+      "message": "Line 2: PDF text: Some numbers are missing or unclear. Page image: 2 × 28.00 = 56.00. Printed value: 56.00."
+    },
+    {
+      "code": "sum_math",
+      "ok": false,
+      "message": "Subtotal: PDF text: Some numbers are missing or unclear. Page image: Sum of 2 line amounts = 344.75. Printed value: 344.75."
+    },
+    {
+      "code": "total_math",
+      "ok": false,
+      "message": "Total: PDF text: Some numbers are missing or unclear. Page image: 344.75 + 68.95 = 413.70. Printed value: 413.70."
+    }
+  ]
+}
